@@ -1,0 +1,235 @@
+% =====================================================================
+%  Ebraheem A. Tammam: Resume
+%  ATS-safe single-column layout, styled to match portfolio.ebraheem.dev
+%  Compiles with pdfLaTeX (Overleaf default), XeLaTeX or LuaLaTeX.
+% =====================================================================
+\documentclass[10pt, letterpaper]{article}
+
+% ---------- Engine setup: make every glyph extract as real text ----------
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{cmap}            % searchable / copyable PDF text
+    \input{glyphtounicode}
+    \pdfgentounicode=1           % map ligatures (fi, fl) back to plain letters for ATS
+    \ifdefined\pdfinterwordspaceon
+        \pdfinterwordspaceon      % write real space characters so words never run together
+    \fi
+\else
+    \XeTeXgenerateactualtext=1   % XeLaTeX: keep the original text (plain hyphens) for extraction
+\fi
+
+% ---------- Fonts: clean sans, close to the portfolio's Inter ----------
+\usepackage[default]{sourcesanspro}
+
+% ---------- Layout ----------
+\usepackage[left=0.6in, right=0.6in, top=0.5in, bottom=0.5in]{geometry}
+\usepackage{setspace}
+\setstretch{1.06}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{needspace}       % keep each role / project on one page
+\usepackage{ragged2e}        % left-aligned text: no stretched gaps, no hyphenation needed
+
+\pagestyle{empty}            % no page numbers, no header/footer text (ATS often drops them)
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+% Never hyphenate: a split keyword ("Architec-ture") is a missed ATS match
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+
+% ---------- Portfolio palette ----------
+\definecolor{brand}{HTML}{542120}   % maroon used across the portfolio
+\definecolor{accent}{HTML}{7A2C2A}  % link / highlight maroon
+\definecolor{ink}{HTML}{1F1716}
+\definecolor{muted}{HTML}{6A5D5B}
+\definecolor{rule}{HTML}{D9C6C3}
+\color{ink}
+
+\hypersetup{
+    colorlinks = true, urlcolor = accent, linkcolor = accent,
+    pdftitle   = {Ebraheem A. Tammam - Backend Engineer Resume},
+    pdfauthor  = {Ebraheem A. Tammam},
+    pdfsubject = {Resume},
+    pdfkeywords= {Backend Engineer, Python, Django, FastAPI, TypeScript, NestJS, Node.js, PostgreSQL, Redis, Docker, REST APIs, Microservices, ETL, Data Pipelines, ERP}
+}
+
+% ---------- Section headings: standard words ATS can recognise ----------
+\titleformat{\section}
+    {\color{brand}\normalsize\bfseries}
+    {}{0pt}{\MakeUppercase}[\vspace{1pt}{\color{rule}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+% ---------- Lists ----------
+\setlist[itemize]{leftmargin=13pt, itemsep=2pt, topsep=3pt, parsep=0pt,
+                  label={\color{accent}\textbullet}}
+
+% ---------- Entry macros ----------
+% \job{Title}{Company}{Dates}{Type / location}
+\newcommand{\job}[4]{%
+    \Needspace*{8\baselineskip}%
+    \textbf{#1} {\color{muted}|} \textbf{\color{brand}#2} \hfill {\color{muted}#3}\\
+    {\small\color{muted}#4}\par}
+% \project{Name}{Link text}{URL}{Stack}{Dates}
+\newcommand{\project}[5]{%
+    \Needspace*{6\baselineskip}%
+    \textbf{#1} {\color{muted}|} \href{#3}{#2} \hfill {\color{muted}#5}\\
+    {\small\color{muted}#4}\par}
+\newcommand{\gap}{\vspace{7pt}}
+
+% =====================================================================
+% Phone number lives in private.tex (git-ignored) so it never reaches the public repo.
+% Create it with:  \newcommand{\phone}{+20 XXX XXX XXXX}
+\IfFileExists{private.tex}{\input{private.tex}}{}
+
+\begin{document}
+\RaggedRight
+
+% ---------------------------- Header ---------------------------------
+\begin{center}
+    {\fontsize{24}{28}\selectfont\bfseries Ebraheem A. Tammam}\\[3pt]
+    {\large\color{brand}\bfseries Backend Engineer}
+    {\color{muted}\ \textbar\ Python \textbullet{} TypeScript \textbullet{} PostgreSQL}\\[5pt]
+    \small
+    Alexandria, Egypt \ {\color{rule}|} \
+    \ifdefined\phone \phone\ \ {\color{rule}|} \ \fi
+    \href{mailto:ebraheem@ebraheem.dev}{ebraheem@ebraheem.dev} \ {\color{rule}|} \
+    \href{https://portfolio.ebraheem.dev}{portfolio.ebraheem.dev}\\[1pt]
+    \href{https://www.linkedin.com/in/ebraheem-tammam}{linkedin.com/in/ebraheem-tammam} \ {\color{rule}|} \
+    \href{https://github.com/EbraheemTammam}{github.com/EbraheemTammam}
+\end{center}
+
+% ---------------------------- Summary --------------------------------
+\section{Summary}
+Backend engineer with 3+ years of experience building \textbf{APIs, data pipelines and business systems} with
+\textbf{Python (Django, FastAPI)}, \textbf{TypeScript (NestJS)} and \textbf{PostgreSQL}. Currently building
+distributed data-ingestion pipelines and event-driven integrations at nWeave. Previously architected a 9-module
+Django ERP and delivered 10+ freelance projects end to end. I own the backend from database design and REST API
+development through orchestration and Docker deployment. Grounded in algorithms and database internals:
+competed twice in the ECPC and wrote a SQL engine from scratch.
+
+% ---------------------------- Skills ---------------------------------
+% Plain lines instead of a table: tables are the most common ATS parsing failure.
+\section{Technical Skills}
+\textbf{Languages:} Python, TypeScript, JavaScript, SQL, C\#, C++, Go, Bash\\[2pt]
+\textbf{Backend Frameworks:} Django, FastAPI, NestJS, Node.js, ASP.NET Core, Odoo, Gin\\[2pt]
+\textbf{Databases \& ORMs:} PostgreSQL, Redis, SQL Server, MySQL, SQLAlchemy, Alembic, EF Core, GORM\\[2pt]
+\textbf{Architecture:} REST APIs, Microservices, Event-Driven Systems, Pub/Sub, State Machines, ETL Pipelines,
+Clean / Onion Architecture, Modular Monolith, Role-Based Access Control (RBAC)\\[2pt]
+\textbf{Tools \& Practices:} Docker, Git, Linux, pytest, Pandas, Jira, Agile, Code Review
+
+% ---------------------------- Experience -----------------------------
+\section{Experience}
+
+\job{Backend Developer}{nWeave}{Dec 2025 -- Present}{Full-time \textbullet{} NestJS, TypeScript, PostgreSQL, Redis, Microservices}
+\begin{itemize}
+    \item Recovered \textbf{99.9\%} of transient failures across ingestion runs of \textbf{millions of records} by building a
+          \textbf{pipeline orchestration engine in NestJS}: a database-backed state machine that schedules, tracks and
+          retries thousands of bulk-load tasks across worker microservices.
+    \item Delivered \textbf{sub-second} synchronization of \textbf{12K+ contact listings} across multiple external
+          providers by designing the \textbf{event-driven sync layer} of the Live Integration Manager on
+          \textbf{Redis Pub/Sub}.
+    \item Increased place discovery \textbf{5x} across 20+ urban zones by designing a \textbf{recursive hexagonal
+          grid search} that subdivides dense areas to get past the Google Places API's 60-result cap, expanding
+          commercial-property data for internal analytics and customer-facing products.
+\end{itemize}
+\gap
+
+\job{Full-Stack Developer}{Ahmed Hashem Organization}{Apr 2025 -- Dec 2025}{Contract \textbullet{} Django, Python, PostgreSQL, REST APIs}
+\begin{itemize}
+    \item Architected a \textbf{modular ERP in Django} with 9 decoupled modules (HR, accounting, warehouse, manufacturing)
+          behind a reusable REST API layer consumed by a shared UI component library, cutting feature delivery time by
+          \textbf{30\%}.
+    \item Implemented \textbf{role-based access control}, audit logging and dynamic reporting for multi-department
+          workflows across 5+ business units.
+    \item Reduced data-rendering latency by \textbf{40\%} on low-resource hardware by rewriting PostgreSQL queries, adding
+          covering indexes and moving to server-side pagination.
+\end{itemize}
+\gap
+
+\job{Odoo Developer Intern}{Flint International}{Feb 2025 -- Apr 2025}{Internship \textbullet{} Odoo 17, Python, PostgreSQL}
+\begin{itemize}
+    \item Developed and customized \textbf{Odoo 17 modules} for HR and finance clients, integrating third-party REST APIs to
+          automate workflows and reduce manual data entry by \textbf{40\%}.
+    \item Cut page load times by \textbf{50\%} by debugging legacy module code and optimizing PostgreSQL queries.
+    \item Gathered requirements with cross-functional teams and delivered ERP customizations for 10+ enterprise clients.
+\end{itemize}
+\gap
+
+\job{Freelance Full-Stack Developer}{Self-employed}{Oct 2022 -- Feb 2025}{Remote \textbullet{} Django, FastAPI, PostgreSQL}
+\begin{itemize}
+    \item Delivered \textbf{10+ client projects} across e-commerce, point of sale (POS) and academic management, owning the
+          full cycle from requirements gathering to production deployment.
+    \item Built a POS system with real-time transaction tracking and end-of-day reporting, reducing checkout errors by
+          \textbf{35\%} for a local retail chain.
+    \item Designed and deployed a college regulations system for \textbf{5,000+ student profiles}, automating grade
+          computation and academic-status workflows that were previously manual.
+\end{itemize}
+
+% ---------------------------- Projects -------------------------------
+\section{Projects}
+
+\project{db\_engine: SQL Database Engine}{github.com/EbraheemTammam/db\_engine}{https://github.com/EbraheemTammam/db_engine}
+        {TypeScript, NestJS, Compiler Design, Database Internals}{Dec 2025}
+\begin{itemize}
+    \item Wrote a SQL engine from scratch: \textbf{lexer, parser, typed AST and semantic analyzer} for 8 statement types
+          (CREATE, ALTER, DROP, TRUNCATE, INSERT, UPDATE, DELETE, SELECT).
+    \item Execution engine with per-statement executor factories supports WHERE, ORDER BY, LIMIT and SERIAL keys over a
+          CSV storage layer with a schema catalog and constraint checks. Exposed through an HTTP API with query history.
+\end{itemize}
+\gap
+
+\project{worklog-relay: Git-to-Jira Reporting CLI}{github.com/EbraheemTammam/worklog-relay}{https://github.com/EbraheemTammam/worklog-relay}
+        {Python, Jira Cloud API, Google Chat API, OAuth 2.0}{Dec 2026}
+\begin{itemize}
+    \item Turns pushed Git commits into \textbf{Jira issue updates} and a scheduled \textbf{Google Chat} summary. Creates
+          issues from team templates together with matching branches.
+    \item A per-issue reporting boundary guarantees \textbf{no commit is reported twice}. Delivery is scheduled through the
+          OS scheduler and supports cancel and undo.
+    \item Python standard library only, with an \textbf{offline test suite} using fake Jira and Chat services and real
+          temporary Git repositories.
+\end{itemize}
+\gap
+
+\project{Pharma: Pharmacy Management API}{github.com/EbraheemTammam/Pharma}{https://github.com/EbraheemTammam/Pharma}
+        {C\#, .NET 8, ASP.NET Core Web API, EF Core, PostgreSQL}{Aug 2024 -- Jan 2025}
+\begin{itemize}
+    \item 4-layer \textbf{Onion Architecture} (Domain, Application, Infrastructure, API) with repository, unit-of-work and
+          specification patterns, DTO mapping and validation.
+    \item Covers suppliers, incoming stock, inventory, customer orders and payments, with cookie-based authentication and
+          authorization.
+\end{itemize}
+\gap
+
+\project{UltraMacro: Education Management System}{github.com/EbraheemTammam/UltraMacro}{https://github.com/EbraheemTammam/UltraMacro}
+        {Python, FastAPI, SQLAlchemy, Alembic, Pandas, PostgreSQL, pytest}{Feb 2024 -- Aug 2024}
+\begin{itemize}
+    \item Modular FastAPI backend for regulations, departments, divisions, courses and enrollments, with auto-registered
+          routers, Alembic migrations and pytest API tests.
+    \item \textbf{ETL pipeline} in Pandas that imports, cleans and loads academic records from spreadsheets.
+\end{itemize}
+
+% ---------------------------- Education ------------------------------
+\section{Education}
+\textbf{B.Sc. in Computer Science} {\color{muted}|} \textbf{\color{brand}Tanta University}, Tanta, Egypt
+\hfill {\color{muted}Sep 2019 -- Sep 2024}
+
+% ---------------------------- Achievements ---------------------------
+\section{Achievements}
+\begin{itemize}
+    \item \textbf{Egyptian Collegiate Programming Contest (ECPC) 2023:} 8th in university ranking, 51st overall on contest day.
+    \item \textbf{Egyptian Collegiate Programming Contest (ECPC) 2022:} 10th in university ranking, 63rd overall on contest day.
+    \item \textbf{Smart Government Hackathon 2023}, Benha University: Finalist, 4th place (Smart Authentication track).
+\end{itemize}
+
+% ---------------------------- Languages ------------------------------
+\section{Languages}
+\textbf{Arabic:} Native \quad {\color{rule}|} \quad
+\textbf{English:} C1 Advanced, EF SET certified (\href{https://cert.efset.org/4QTXU9}{cert.efset.org/4QTXU9})
+
+\end{document}
