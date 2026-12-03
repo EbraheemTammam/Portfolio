@@ -43,6 +43,20 @@
         sections.forEach((s) => spy.observe(s));
     }
 
+    // ---- Copy email ----
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(btn.dataset.copy);
+                btn.textContent = 'Copied';
+            } catch (e) {
+                window.location.href = 'mailto:' + btn.dataset.copy;
+                return;
+            }
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+        });
+    });
+
     // ---- Footer year ----
     document.getElementById('year').textContent = new Date().getFullYear();
 })();
