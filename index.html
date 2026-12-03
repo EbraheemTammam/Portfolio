@@ -77,8 +77,21 @@
                         <li><a href="https://www.linkedin.com/in/ebraheem-tammam/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
                     </ul>
                 </div>
-                <figure class="hero-photo">
-                    <img src="images/my-photo.png" alt="Portrait of Ebraheem A. Tammam" width="640" height="640">
+                <figure class="flow">
+                    <figcaption>
+                        How <a href="https://github.com/EbraheemTammam/db_engine" target="_blank" rel="noopener">db_engine</a>
+                        runs a query. It's a SQL engine I wrote from scratch in TypeScript.
+                    </figcaption>
+                    <pre class="flow-query"><code>SELECT * FROM users
+ORDER BY age LIMIT 3;</code></pre>
+                    <ol class="flow-steps">
+                        <li><code>lexer.ts</code><span>splits the text into tokens</span></li>
+                        <li><code>parser.ts</code><span>builds a typed AST for the statement</span></li>
+                        <li><code>analyzer.ts</code><span>checks tables and columns against the catalog</span></li>
+                        <li><code>executer.ts</code><span>picks the SELECT executor from a factory</span></li>
+                        <li><code>file_handler.ts</code><span>reads rows from <em>users.csv</em></span></li>
+                    </ol>
+                    <pre class="flow-result"><code>→ 3 rows, sorted by age</code></pre>
                 </figure>
             </div>
         </section>
@@ -89,7 +102,12 @@
                     <h2>Experience</h2>
                 </header>
 
-                <div class="about-copy">
+                <div class="about-grid">
+                    <figure class="portrait">
+                        <img src="images/my-photo.png" alt="Portrait of Ebraheem A. Tammam" width="640" height="640" loading="lazy">
+                    </figure>
+
+                    <div class="about-copy">
                     <p>
                         Most of my work is in Python (Django, FastAPI) and TypeScript (NestJS), on PostgreSQL and Redis.
                         I also write C# with ASP.NET Core and EF Core, as in the Pharma project below.
@@ -144,6 +162,7 @@
                                 </ul>
                             </li>
                         </ol>
+                    </div>
                 </div>
             </div>
         </section>
