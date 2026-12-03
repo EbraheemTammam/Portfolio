@@ -71,8 +71,8 @@
                         and business systems.
                     </h1>
                     <p class="lede">
-                        I'm Ebraheem Ahmed. I design databases, build clean-architecture services in
-                        <strong>.NET</strong>, <strong>Python</strong> and <strong>TypeScript</strong>, and ship them end to end,
+                        I'm Ebraheem Ahmed. I build data pipelines, event-driven services and ERP platforms in
+                        <strong>Python</strong> and <strong>TypeScript</strong> on PostgreSQL, and ship them end to end,
                         from schema to production API.
                     </p>
                     <div class="hero-actions">
@@ -97,13 +97,13 @@
   <span class="t-key">"name"</span>: <span class="t-str">"Ebraheem Ahmed"</span>,
   <span class="t-key">"role"</span>: <span class="t-str">"Backend Engineer"</span>,
   <span class="t-key">"experience_years"</span>: <span class="t-num">3</span>,
-  <span class="t-key">"stack"</span>: [<span class="t-str">"ASP.NET Core"</span>, <span class="t-str">"FastAPI"</span>,
-            <span class="t-str">"Django"</span>, <span class="t-str">"NestJS"</span>, <span class="t-str">"PostgreSQL"</span>],
+  <span class="t-key">"stack"</span>: [<span class="t-str">"Django"</span>, <span class="t-str">"FastAPI"</span>, <span class="t-str">"NestJS"</span>,
+            <span class="t-str">"PostgreSQL"</span>, <span class="t-str">"Redis"</span>, <span class="t-str">"Docker"</span>],
   <span class="t-key">"strengths"</span>: [
-    <span class="t-str">"clean / onion architecture"</span>,
-    <span class="t-str">"database design"</span>,
-    <span class="t-str">"ETL &amp; data pipelines"</span>,
-    <span class="t-str">"ERP &amp; business systems"</span>
+    <span class="t-str">"data pipelines &amp; ETL"</span>,
+    <span class="t-str">"event-driven microservices"</span>,
+    <span class="t-str">"ERP &amp; business systems"</span>,
+    <span class="t-str">"database design"</span>
   ],
   <span class="t-key">"available"</span>: <span class="t-bool">true</span>
 }</code></pre>
@@ -136,36 +136,65 @@
 
                     <div class="about-copy">
                         <p>
-                            I'm a backend developer with 3+ years of experience building web applications and
-                            ERP systems for startups and mid-sized agencies. I usually own the whole backend:
-                            modelling the domain, designing the database, structuring the codebase so it stays
+                            I'm a backend developer with 3+ years of experience. Today I build distributed
+                            data-ingestion pipelines and real-time integrations at <strong>nWeave</strong>. Before that I
+                            architected a modular ERP and delivered 10+ freelance projects. I usually own the whole
+                            backend: modelling the domain, designing the database, structuring the codebase so it stays
                             easy to change, and shipping the API.
                         </p>
                         <p>
-                            I work mostly with <strong>ASP.NET Core &amp; EF Core</strong> and <strong>Python (FastAPI, Django)</strong>
-                            on PostgreSQL, and I've picked up <strong>NestJS</strong> for TypeScript services. Competitive
+                            I work mostly with <strong>Python (Django, FastAPI)</strong> and <strong>TypeScript (NestJS)</strong>
+                            on PostgreSQL and Redis, and I'm comfortable in <strong>C# / ASP.NET Core</strong> too. Competitive
                             programming gave me a solid base in algorithms. I still enjoy building the hard parts myself,
                             like a <a href="#projects">SQL engine</a>.
                         </p>
 
                         <ol class="timeline">
-                            <!-- TODO(Ebraheem): replace with real roles, client names and dates if you can share them -->
                             <li>
-                                <div class="timeline-meta"><span>2023 — Present</span><span>Remote</span></div>
-                                <h3>Freelance Backend Developer</h3>
-                                <p class="timeline-org">Startups &amp; mid-sized agencies</p>
+                                <div class="timeline-meta"><span>Dec 2025 — Present</span><span>Full-time</span></div>
+                                <h3>Backend Developer</h3>
+                                <p class="timeline-org">nWeave</p>
                                 <ul>
-                                    <li>Deliver backends end to end: requirements, data modelling, REST APIs, auth and deployment.</li>
-                                    <li>Built ERP modules for inventory, orders, customers and payments on .NET and PostgreSQL.</li>
-                                    <li>Automated data imports from spreadsheets with Python ETL pipelines.</li>
+                                    <li>Recovered <strong>99.9%</strong> of transient failures across ingestion runs of millions of records by building a <strong>NestJS pipeline orchestration engine</strong>: a database-backed state machine that schedules, tracks and retries thousands of bulk-load tasks across worker microservices.</li>
+                                    <li>Delivered <strong>sub-second</strong> sync of 12K+ contact listings across multiple external providers by designing the event-driven sync layer of the Live Integration Manager on <strong>Redis Pub/Sub</strong>.</li>
+                                    <li>Increased place discovery <strong>5x</strong> across 20+ urban zones with a recursive hexagonal grid search that subdivides dense areas to get past the Google Places API's 60-result cap.</li>
                                 </ul>
                             </li>
                             <li>
-                                <div class="timeline-meta"><span>Education</span></div>
+                                <div class="timeline-meta"><span>Apr 2025 — Dec 2025</span><span>Contract</span></div>
+                                <h3>Full-Stack Developer</h3>
+                                <p class="timeline-org">Ahmed Hashem Organization</p>
+                                <ul>
+                                    <li>Architected a <strong>modular Django ERP</strong> with 9 decoupled modules (HR, accounting, warehouse, manufacturing) behind a reusable REST API layer, cutting feature delivery time by <strong>30%</strong>.</li>
+                                    <li>Implemented role-based access control, audit logging and dynamic reporting for workflows across 5+ business units.</li>
+                                    <li>Reduced data-rendering latency by <strong>40%</strong> on low-resource hardware with PostgreSQL query rewrites, covering indexes and server-side pagination.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="timeline-meta"><span>Feb 2025 — Apr 2025</span><span>Internship</span></div>
+                                <h3>Odoo Developer Intern</h3>
+                                <p class="timeline-org">Flint International</p>
+                                <ul>
+                                    <li>Built and customized <strong>Odoo 17</strong> modules for HR and finance clients, integrating third-party REST APIs to cut manual data entry by <strong>40%</strong>.</li>
+                                    <li>Cut page load times by <strong>50%</strong> by debugging legacy module code and optimizing PostgreSQL queries.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="timeline-meta"><span>Oct 2022 — Feb 2025</span><span>Remote</span></div>
+                                <h3>Freelance Full-Stack Developer</h3>
+                                <p class="timeline-org">Self-employed</p>
+                                <ul>
+                                    <li>Delivered <strong>10+ client projects</strong> across e-commerce, point of sale and academic management with Django, FastAPI and PostgreSQL, from requirements to production.</li>
+                                    <li>Built a POS system with real-time transaction tracking and end-of-day reporting, reducing checkout errors by <strong>35%</strong> for a local retail chain.</li>
+                                    <li>Deployed a college regulations system for <strong>5,000+ student profiles</strong> that automates grade computation and academic-status workflows.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="timeline-meta"><span>Sep 2019 — Sep 2024</span><span>Education</span></div>
                                 <h3>B.Sc. Computer Science</h3>
                                 <p class="timeline-org">Tanta University</p>
                                 <ul>
-                                    <li>Two-time ECPC qualifier and hackathon finalist (see <a href="#achievements">achievements</a>).</li>
+                                    <li>Competed twice in the ECPC and reached the Smart Government Hackathon final (see <a href="#achievements">achievements</a>).</li>
                                 </ul>
                             </li>
                         </ol>
@@ -285,23 +314,23 @@
                 <div class="skill-grid">
                     <div class="skill-group">
                         <h3>Languages</h3>
-                        <ul class="chips"><li>C#</li><li>Python</li><li>TypeScript</li><li>SQL</li><li>C++</li><li>Bash / PowerShell</li></ul>
+                        <ul class="chips"><li>Python</li><li>TypeScript</li><li>SQL</li><li>C#</li><li>C++</li><li>Go</li><li>Bash</li></ul>
                     </div>
                     <div class="skill-group">
                         <h3>Backend frameworks</h3>
-                        <ul class="chips"><li>ASP.NET Core</li><li>EF Core</li><li>FastAPI</li><li>SQLAlchemy</li><li>Django</li><li>NestJS</li></ul>
+                        <ul class="chips"><li>Django</li><li>FastAPI</li><li>NestJS</li><li>Node.js</li><li>ASP.NET Core</li><li>Odoo</li></ul>
                     </div>
                     <div class="skill-group">
-                        <h3>Data</h3>
-                        <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>SQL Server</li><li>MongoDB</li><li>Pandas / ETL</li><li>Schema design</li></ul>
+                        <h3>Data &amp; ORMs</h3>
+                        <ul class="chips"><li>PostgreSQL</li><li>Redis</li><li>SQL Server</li><li>MySQL</li><li>SQLAlchemy</li><li>EF Core</li><li>Pandas / ETL</li></ul>
                     </div>
                     <div class="skill-group">
                         <h3>Architecture &amp; practices</h3>
-                        <ul class="chips"><li>Onion / Clean Architecture</li><li>Modular monolith</li><li>REST API design</li><li>JWT / OAuth</li><li>Automated testing</li></ul>
+                        <ul class="chips"><li>Microservices</li><li>Event-driven / Pub/Sub</li><li>State machines</li><li>REST APIs</li><li>Onion / Clean Architecture</li><li>RBAC</li></ul>
                     </div>
                     <div class="skill-group">
                         <h3>Tooling</h3>
-                        <ul class="chips"><li>Git</li><li>Docker</li><li>Linux</li><li>CI/CD</li><li>Jira</li></ul>
+                        <ul class="chips"><li>Docker</li><li>Git</li><li>Linux</li><li>pytest</li><li>Jira</li></ul>
                     </div>
                     <div class="skill-group">
                         <h3>Foundations</h3>
