@@ -1,0 +1,6 @@
+# Resume: private details and LaTeX build output
+resume/private.tex
+resume/resume.pdf
+resume/*.aux
+resume/*.log
+resume/*.out
