@@ -41,18 +41,6 @@
             });
         }, { rootMargin: '-45% 0px -50% 0px' });
         sections.forEach((s) => spy.observe(s));
-
-        // ---- Gentle reveal on scroll ----
-        const revealables = document.querySelectorAll('.section-head, .project, .mini-list li, .skill-group, .award, .timeline > li, .contact-card');
-        const reveal = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('in');
-                    reveal.unobserve(entry.target);
-                }
-            });
-        }, { rootMargin: '0px 0px -8% 0px' });
-        revealables.forEach((el) => { el.classList.add('reveal'); reveal.observe(el); });
     }
 
     // ---- Footer year ----
